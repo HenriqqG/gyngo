@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 
 export async function listRecords(entity, query = {}, options = {}) {
-  const res = await base44.entities[entity].filter(query, options);
+  const res = await api.entities[entity].filter(query, options);
   return Array.isArray(res) ? res : res?.items ?? [];
 }
 
@@ -37,7 +37,7 @@ export function useRecord(entity, id) {
   useEffect(() => {
     let active = true;
     setLoading(true);
-    base44.entities[entity]
+    api.entities[entity]
       .get(id)
       .then((r) => active && setRecord(r))
       .catch(() => active && setRecord(null))

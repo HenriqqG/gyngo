@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { BookmarkPlus } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function SaveRouteButton({ locais, roteiroTitulo }) {
@@ -19,7 +19,7 @@ export default function SaveRouteButton({ locais, roteiroTitulo }) {
     }
     setSalvando(true);
     try {
-      const existentes = await base44.entities.Favorito.filter(
+      const existentes = await api.entities.Favorito.filter(
         { created_by_id: user.id },
         { limit: 100 }
       );
@@ -38,7 +38,7 @@ export default function SaveRouteButton({ locais, roteiroTitulo }) {
       if (novos.length === 0) {
         toast.info("As paradas deste roteiro já estão no seu roteiro.");
       } else {
-        await base44.entities.Favorito.bulkCreate(novos);
+        await api.entities.Favorito.bulkCreate(novos);
         toast.success(`Paradas de “${roteiroTitulo}” salvas no seu roteiro.`);
       }
     } catch {

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { Upload, Trash2, ImageIcon } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { Image } from "@/components/ui/image";
 import { useCollection } from "@/lib/data";
 import { IDENTIDADE_EVENTO } from "@/components/layout/BrandLogo";
@@ -16,10 +16,10 @@ export default function BrandSettings() {
     if (!file) return;
     setEnviando(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
+      const { file_url } = await api.arquivos.enviar({ file });
       const dados = { logo_url: file_url, logo_alt: `Logo do ${identidade?.nome_marca || "Gyngô"}` };
-      if (identidade) await base44.entities.Identidade.update(identidade.id, dados);
-      else await base44.entities.Identidade.create({ nome_marca: "gyngô", ...dados });
+      if (identidade) await api.entities.Identidade.update(identidade.id, dados);
+      else await api.entities.Identidade.create({ nome_marca: "gyngô", ...dados });
       toast.success("Logo atualizada.");
       reload();
       window.dispatchEvent(new Event(IDENTIDADE_EVENTO));
@@ -33,7 +33,7 @@ export default function BrandSettings() {
 
   const removerLogo = async () => {
     try {
-      await base44.entities.Identidade.update(identidade.id, { logo_url: "" });
+      await api.entities.Identidade.update(identidade.id, { logo_url: "" });
       toast.success("Logo removida. Voltamos ao logotipo padrão.");
       reload();
       window.dispatchEvent(new Event(IDENTIDADE_EVENTO));

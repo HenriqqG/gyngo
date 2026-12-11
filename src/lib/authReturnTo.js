@@ -1,22 +1,31 @@
-// Post-auth destination, shared by the auth pages and the MCP consent page.
+// Post-auth destination, shared by the auth pages.
 // Keep the check in one place — it is security-sensitive.
 //
-// Reads ?returnTo= (our pages) or ?from_url= (what the platform's redirectToLogin
-// and login-gate redirects send). A same-origin check alone is not enough: a
-// value like "/.//evil.com" or "/\evil.com" parses same-origin but normalizes
-// to a protocol-relative "//evil.com" when assigned to location.href, so the
+// Reads ?returnTo=. A same-origin check alone is not enough: a value like
+// "/.//evil.com" or "/\\evil.com" parses same-origin but normalizes to a
+// protocol-relative "//evil.com" when assigned to location.href, so the
 // resolved path must start with exactly one "/" and contain no backslash.
 //
-// An auth page is never a destination: coming back to /reset-password?token=…
-// would carry a live one-time credential through the login round-trip (and,
-// via Google, into the provider's OAuth state), and the other three would just
-// loop. `/oauth/consent` is a legitimate destination and is not in this set.
-const AUTH_PAGES = new Set(["/login", "/register", "/forgot-password", "/reset-password"]);
+// Paths here are router paths: without the site's base path (the app may be
+// served under /<repository>/ on GitHub Pages). `comBase` adds it back for a
+// full-page navigation.
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, "");
+
+export function comBase(path) {
+  return BASE + path;
+}
+
+function semBase(pathname) {
+  return BASE && (pathname === BASE || pathname.startsWith(BASE + "/")) ? pathname.slice(BASE.length) || "/" : pathname;
+}
+
+// An auth page is never a destination: it would just loop.
+const AUTH_PAGES = new Set(["/login", "/register", "/forgot-password"]);
 
 export function safeReturnTo(search) {
   if (typeof window === "undefined") return "/";
   const params = new URLSearchParams(search ?? window.location.search);
-  return sanitizeReturnTo(params.get("returnTo") || params.get("from_url"));
+  return sanitizeReturnTo(params.get("returnTo"));
 }
 
 export function sanitizeReturnTo(raw) {
@@ -26,11 +35,11 @@ export function sanitizeReturnTo(raw) {
     if (url.origin !== window.location.origin) return "/";
     // Bootstrap params must never ride through a login round-trip and get
     // persisted into the fresh session. App-flow params (e.g. the consent ctx) stay.
-    for (const p of ["access_token", "clear_access_token", "app_id", "app_base_url", "functions_version", "from_url", "returnTo"]) {
+    for (const p of ["returnTo"]) {
       url.searchParams.delete(p);
     }
-    if (AUTH_PAGES.has(url.pathname.replace(/\/+$/, "") || "/")) return "/";
-    const path = url.pathname + url.search;
+    if (AUTH_PAGES.has(semBase(url.pathname).replace(/\/+$/, "") || "/")) return "/";
+    const path = semBase(url.pathname) + url.search;
     if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return "/";
     return path;
   } catch {
@@ -43,12 +52,6 @@ export function sanitizeReturnTo(raw) {
 export function currentPath() {
   if (typeof window === "undefined") return "/";
   return sanitizeReturnTo(window.location.pathname + window.location.search);
-}
-
-// The current page as the absolute URL the platform login's from_url expects.
-export function currentUrl() {
-  if (typeof window === "undefined") return "/";
-  return window.location.origin + currentPath();
 }
 
 // `search` for a <Link> to an auth page that should come back to `returnTo`.

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Send } from "lucide-react";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import MensagemBubble from "@/components/chat/MensagemBubble";
 import { useAuth } from "@/lib/AuthContext";
 import { iniciais, nomeDoOutro } from "@/lib/chat";
@@ -24,7 +24,7 @@ function ConversaPage() {
 
   useEffect(() => {
     let ativo = true;
-    base44.entities.Mensagem
+    api.entities.Mensagem
       .filter({ conversa_id: conversaId }, { sort: "created_date", limit: 200 })
       .then((res) => {
         const itens = Array.isArray(res) ? res : res?.items || [];
@@ -32,7 +32,7 @@ function ConversaPage() {
       })
       .catch(() => ativo && setMensagens([]));
 
-    const cancelar = base44.entities.Mensagem.subscribe((evento) => {
+    const cancelar = api.entities.Mensagem.subscribe((evento) => {
       if (evento?.type !== "create" || evento.data?.conversa_id !== conversaId) return;
       setMensagens((atuais) =>
         atuais.some((m) => m.id === evento.data.id) ? atuais : [...atuais, evento.data]
@@ -55,7 +55,7 @@ function ConversaPage() {
     if (!limpo || !conversa) return;
     setEnviando(true);
     try {
-      const nova = await base44.entities.Mensagem.create({
+      const nova = await api.entities.Mensagem.create({
         conversa_id: conversaId,
         participantes: conversa.participantes,
         autor_id: user.id,
@@ -66,7 +66,7 @@ function ConversaPage() {
         atuais.some((m) => m.id === nova.id) ? atuais : [...atuais, nova]
       );
       setTexto("");
-      await base44.entities.Conversa.update(conversaId, {
+      await api.entities.Conversa.update(conversaId, {
         ultima_mensagem: limpo,
         ultimo_autor: user.id,
       });

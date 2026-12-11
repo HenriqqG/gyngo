@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function FavoriteButton({ local, className = "" }) {
@@ -15,7 +15,7 @@ export default function FavoriteButton({ local, className = "" }) {
       return;
     }
     let active = true;
-    base44.entities.Favorito
+    api.entities.Favorito
       .filter({ local_id: local.id, created_by_id: user.id }, { limit: 1 })
       .then((res) => {
         const items = Array.isArray(res) ? res : res?.items ?? [];
@@ -35,11 +35,11 @@ export default function FavoriteButton({ local, className = "" }) {
     setBusy(true);
     try {
       if (favorito) {
-        await base44.entities.Favorito.delete(favorito.id);
+        await api.entities.Favorito.delete(favorito.id);
         setFavorito(null);
         toast.success("Local removido do seu roteiro.");
       } else {
-        const created = await base44.entities.Favorito.create({
+        const created = await api.entities.Favorito.create({
           local_id: local.id,
           local_nome: local.nome,
           local_categoria: local.categoria,

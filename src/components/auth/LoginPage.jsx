@@ -2,46 +2,37 @@ import { Lock, LogIn, Mail } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { AuthLayout } from "@/components/auth/AuthLayout";
-import { AuthError, AuthLink, GoogleButton, OrDivider, SubmitButton } from "@/components/auth/parts";
+import { AuthError, AuthLink, SubmitButton } from "@/components/auth/parts";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { MfaFlow } from "@/components/auth/MfaFlow";
-import { MfaScreen } from "@/components/auth/MfaParts";
-import { loginWithMfa } from "@/lib/authMfa";
+import { api } from "@/api/client";
+import { useAuth } from "@/lib/AuthContext";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
-// The /login page. ?returnTo= (or the platform's ?from_url=) is where the visitor
-// goes after signing in — the login gate and the MCP consent page send people here with it.
+// The /login page. ?returnTo= is where the visitor goes after signing in — the login gate sends people here with it.
 export function LoginPage() {
   const navigate = useNavigate();
+  const { refresh } = useAuth();
   const returnTo = safeReturnTo();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [mfaChallenge, setMfaChallenge] = useState(null);
 
   async function submit(e) {
     e.preventDefault();
     setError("");
     setBusy(true);
     try {
-      const result = await loginWithMfa(email, password);
-      if (result.mfa_required) {
-        setMfaChallenge(result);
-        return;
-      }
-      // A hard redirect: the app re-initializes with the new session.
+      await api.auth.login(email, password);
+      await refresh();
       // Sem link profundo, apresenta a personalização do perfil (tudo opcional).
-      window.location.href = returnTo === "/" ? "/perfil" : returnTo;
+      navigate({ to: returnTo === "/" ? "/perfil" : returnTo });
     } catch (err) {
       setError(err.message || "E-mail ou senha inválidos");
       setBusy(false);
     }
   }
-
-  // The second sign-in step (authenticator app or text message) replaces the whole page.
-  if (mfaChallenge) return <MfaScreen><MfaFlow challenge={mfaChallenge} returnTo={returnTo} /></MfaScreen>;
 
   return (
     <AuthLayout
@@ -49,8 +40,6 @@ export function LoginPage() {
       title="Bem-vindo de volta"
       subtitle="Entre para continuar seu roteiro pela cidade"
     >
-      <GoogleButton returnTo={returnTo} onError={setError} />
-      <OrDivider />
       <AuthError>{error}</AuthError>
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-2">

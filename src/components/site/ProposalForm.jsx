@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { useAuth } from "@/lib/AuthContext";
 import { CONDICAO_LABELS } from "@/lib/labels";
 
@@ -34,7 +34,7 @@ export default function ProposalForm({ necessidadeId, onCreated }) {
     if (!form.mensagem.trim()) return;
     setEnviando(true);
     try {
-      await base44.entities.Proposta.create({
+      await api.entities.Proposta.create({
         necessidade_id: necessidadeId,
         autor_nome: user?.full_name || "Guia",
         mensagem: form.mensagem.trim(),

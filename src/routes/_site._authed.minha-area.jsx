@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Trash2, MapPin } from "lucide-react";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import NeedCard from "@/components/cards/NeedCard";
 import EmptyState from "@/components/site/EmptyState";
 import PerfilResumo from "@/components/site/PerfilResumo";
@@ -36,7 +36,7 @@ function MinhaAreaPage() {
 
   const remover = async (favorito) => {
     try {
-      await base44.entities.Favorito.delete(favorito.id);
+      await api.entities.Favorito.delete(favorito.id);
       toast.success("Local removido do roteiro.");
       recarregarFavoritos();
     } catch {

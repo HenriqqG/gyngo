@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Check, Save, Accessibility } from "lucide-react";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { useAuth } from "@/lib/AuthContext";
 import { useCollection } from "@/lib/data";
 import { NECESSIDADES, INTERESSES, REGIOES_PERFIL, LINGUAS, PERFIL_EVENTO } from "@/lib/perfil";
@@ -119,8 +119,8 @@ function PerfilPage() {
     }
     setSalvando(true);
     try {
-      if (perfil) await base44.entities.PerfilUsuario.update(perfil.id, form);
-      else await base44.entities.PerfilUsuario.create(form);
+      if (perfil) await api.entities.PerfilUsuario.update(perfil.id, form);
+      else await api.entities.PerfilUsuario.create(form);
       toast.success("Perfil salvo. O Gyngô já está adaptado a você.");
       reload();
       window.localStorage.removeItem("gyngo-perfil-adiado");

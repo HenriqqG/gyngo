@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function ReviewForm({ alvoId, alvoNome, onCreated }) {
@@ -26,7 +26,7 @@ export default function ReviewForm({ alvoId, alvoNome, onCreated }) {
     if (!comentario.trim()) return;
     setEnviando(true);
     try {
-      await base44.entities.Avaliacao.create({
+      await api.entities.Avaliacao.create({
         alvo_tipo: "guia",
         alvo_id: alvoId,
         alvo_nome: alvoNome,

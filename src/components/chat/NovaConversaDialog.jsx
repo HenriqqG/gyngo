@@ -1,4 +1,3 @@
-import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
@@ -9,7 +8,6 @@ import { abrirConversa, iniciais } from "@/lib/chat";
 
 export default function NovaConversaDialog({ children }) {
   const { user } = useAuth();
-  const carregar = useServerFn(listarComunidade);
   const navigate = useNavigate();
   const [aberto, setAberto] = useState(false);
   const [pessoas, setPessoas] = useState([]);
@@ -20,14 +18,14 @@ export default function NovaConversaDialog({ children }) {
     if (!aberto) return;
     let ativo = true;
     setCarregando(true);
-    carregar()
+    listarComunidade(user?.id)
       .then((lista) => ativo && setPessoas(lista || []))
       .catch(() => ativo && setPessoas([]))
       .finally(() => ativo && setCarregando(false));
     return () => {
       ativo = false;
     };
-  }, [aberto, carregar]);
+  }, [aberto, user?.id]);
 
   const iniciar = async (pessoa) => {
     setAbrindo(pessoa.id);

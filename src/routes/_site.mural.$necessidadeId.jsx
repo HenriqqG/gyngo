@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, MapPin, CalendarDays, Users, MessageSquare, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import ProposalForm from "@/components/site/ProposalForm";
 import { useAuth } from "@/lib/AuthContext";
 import { useCollection, useRecord } from "@/lib/data";
@@ -48,7 +48,7 @@ function NecessidadePage() {
 
   const marcarAtendida = async () => {
     try {
-      await base44.entities.Necessidade.update(necessidade.id, { status: "atendida" });
+      await api.entities.Necessidade.update(necessidade.id, { status: "atendida" });
       toast.success("Necessidade marcada como atendida.");
       recarregarNecessidade();
     } catch {

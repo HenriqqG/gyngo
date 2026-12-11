@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Plus, X } from "lucide-react";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { useAuth } from "@/lib/AuthContext";
 import { NECESSIDADE_CATEGORIES, REGIOES } from "@/lib/labels";
 
@@ -41,7 +41,7 @@ export default function NeedFormDialog({ onCreated }) {
     if (!form.titulo.trim() || !form.descricao.trim()) return;
     setEnviando(true);
     try {
-      await base44.entities.Necessidade.create({
+      await api.entities.Necessidade.create({
         titulo: form.titulo.trim(),
         categoria: form.categoria,
         descricao: form.descricao.trim(),

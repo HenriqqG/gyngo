@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { useAuth } from "@/lib/AuthContext";
 
 const ADIADO = "gyngo-perfil-adiado";
@@ -25,7 +25,7 @@ export default function PerfilGate({ children }) {
     }
 
     let ativo = true;
-    base44.entities.PerfilUsuario.filter({ created_by_id: user.id }, { limit: 1 })
+    api.entities.PerfilUsuario.filter({ created_by_id: user.id }, { limit: 1 })
       .then((pagina) => {
         const itens = pagina?.items ?? pagina ?? [];
         if (ativo && itens.length === 0) navigate({ to: "/perfil" });
