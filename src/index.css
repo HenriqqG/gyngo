@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Areia clara, verde-pinho, verde-água e laranja-pôr-do-sol */
+    --background: 39 41% 94%;
+    --foreground: 170 41% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 170 41% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 170 41% 13%;
+    --primary: 167 50% 24%;
+    --primary-foreground: 39 41% 94%;
+    --secondary: 104 23% 92%;
+    --secondary-foreground: 170 41% 14%;
+    --muted: 41 33% 89%;
+    --muted-foreground: 166 11% 34%;
+    --accent: 19 74% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 12 60% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 43 20% 82%;
+    --input: 43 20% 80%;
+    --ring: 19 74% 55%;
+    --water: 175 46% 34%;
+    --chart-1: 167 50% 30%;
+    --chart-2: 19 74% 55%;
+    --chart-3: 175 40% 52%;
+    --chart-4: 39 60% 58%;
+    --chart-5: 12 42% 48%;
+    --radius: 1.25rem;
+    --font-heading: "Fraunces", ui-serif, Georgia, serif;
+    --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 39 40% 95%;
+    --sidebar-foreground: 170 41% 15%;
+    --sidebar-primary: 167 50% 24%;
+    --sidebar-primary-foreground: 39 41% 94%;
+    --sidebar-accent: 104 23% 92%;
+    --sidebar-accent-foreground: 170 41% 15%;
+    --sidebar-border: 43 20% 82%;
+    --sidebar-ring: 19 74% 55%;
+  }
+
+  .dark {
+    --background: 170 28% 7%;
+    --foreground: 39 30% 94%;
+    --card: 170 22% 11%;
+    --card-foreground: 39 30% 94%;
+    --popover: 170 22% 11%;
+    --popover-foreground: 39 30% 94%;
+    --primary: 39 33% 92%;
+    --primary-foreground: 170 28% 9%;
+    --secondary: 170 18% 16%;
+    --secondary-foreground: 39 30% 94%;
+    --muted: 170 18% 16%;
+    --muted-foreground: 39 12% 70%;
+    --accent: 19 78% 60%;
+    --accent-foreground: 170 28% 9%;
+    --destructive: 12 55% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 170 14% 22%;
+    --input: 170 14% 24%;
+    --ring: 19 78% 60%;
+    --water: 175 42% 50%;
+  }
+
+  /* Alto contraste: ativado pelo painel de acessibilidade */
+  .contrast {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 50 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 88%;
+    --accent: 190 100% 65%;
+    --accent-foreground: 0 0% 0%;
+    --water: 190 100% 75%;
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 50 100% 50%;
+  }
+
+  .reduce-motion *,
+  .reduce-motion *::before,
+  .reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.22);
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  .contrast :focus-visible {
+    outline-color: hsl(50 100% 50%);
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[0.8125rem] font-semibold uppercase tracking-[0.14em];
+    color: hsl(var(--water));
+  }
+
+  .card-soft {
+    @apply rounded-[1.75rem] bg-card shadow-[0_24px_60px_-30px_rgba(20,48,43,0.28)];
+  }
+
+  .link-underline {
+    @apply underline decoration-accent/40 decoration-1 underline-offset-4 transition hover:decoration-accent;
+  }
+
+  /* Formas orgânicas: a foto e as superfícies respiram */
+  .fluid-blob {
+    border-radius: 48% 52% 44% 56% / 40% 46% 54% 60%;
+  }
+
+  .fluid-panel {
+    @apply rounded-[2.5rem] bg-secondary;
+  }
+
+  .fluid-pill {
+    @apply inline-flex items-center gap-2 rounded-full;
+  }
+
+  /* Linha pontilhada que conduz o olhar entre as seções */
+  .route-dots {
+    background-image: radial-gradient(circle, hsl(var(--water)) 1.5px, transparent 1.6px);
+    background-size: 100% 12px;
+    background-repeat: repeat-y;
+  }
+
+  .field {
+    @apply h-14 w-full rounded-2xl border border-border bg-card px-4 text-sm outline-none transition focus:border-primary;
+  }
+}

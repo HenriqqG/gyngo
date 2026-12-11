@@ -1,0 +1,338 @@
+{
+  "name": "Local",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "Nome do espa\u00e7o cultural"
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "museu",
+        "teatro",
+        "centro_cultural",
+        "biblioteca",
+        "parque",
+        "patrimonio",
+        "espaco_independente",
+        "galeria"
+      ],
+      "enumColors": [
+        "purple",
+        "pink",
+        "blue",
+        "yellow",
+        "green",
+        "gray",
+        "pink",
+        "blue"
+      ],
+      "description": "Categoria do espa\u00e7o"
+    },
+    "regiao": {
+      "type": "string",
+      "enum": [
+        "Setor Central",
+        "Setor Oeste",
+        "Setor Sul",
+        "Setor Bueno",
+        "Jardim Goi\u00e1s",
+        "Campinas",
+        "Setor Universit\u00e1rio",
+        "Setor Marista",
+        "Setor Norte",
+        "Setor Urias Magalh\u00e3es",
+        "Setor Sudoeste"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "pink",
+        "gray",
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "pink"
+      ],
+      "description": "Regi\u00e3o da cidade"
+    },
+    "descricao": {
+      "type": "string",
+      "description": "Resumo curto para os cart\u00f5es"
+    },
+    "sobre": {
+      "type": "string",
+      "description": "Texto completo da p\u00e1gina do local"
+    },
+    "endereco": {
+      "type": "string"
+    },
+    "horarios": {
+      "type": "string"
+    },
+    "entrada": {
+      "type": "string",
+      "description": "Texto sobre o valor de entrada"
+    },
+    "gratuito": {
+      "type": "boolean"
+    },
+    "contato": {
+      "type": "string"
+    },
+    "site": {
+      "type": "string"
+    },
+    "foto": {
+      "type": "string"
+    },
+    "foto_alt": {
+      "type": "string",
+      "description": "Texto alternativo da foto"
+    },
+    "lat": {
+      "type": "number"
+    },
+    "lng": {
+      "type": "number"
+    },
+    "nivel_acessibilidade": {
+      "type": "string",
+      "enum": [
+        "alta",
+        "media",
+        "baixa",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red",
+        "gray"
+      ]
+    },
+    "ac_rampa": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_elevador": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_piso_tatil": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_banheiro": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_vaga": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_braille": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_libras": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_audiodescricao": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_acompanhamento": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_cao_guia": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_baixo_estimulo": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_sinalizacao": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "sem_informacao"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "ac_observacoes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es da ficha de acessibilidade"
+    },
+    "verificado_em": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da \u00faltima verifica\u00e7\u00e3o"
+    },
+    "verificado_por": {
+      "type": "string",
+      "description": "Fonte da verifica\u00e7\u00e3o"
+    },
+    "destaque": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "nome",
+    "categoria",
+    "regiao"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

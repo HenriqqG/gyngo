@@ -1,0 +1,91 @@
+{
+  "name": "PerfilUsuario",
+  "type": "object",
+  "properties": {
+    "apelido": {
+      "type": "string",
+      "description": "Como a pessoa quer ser chamada"
+    },
+    "cidade": {
+      "type": "string",
+      "description": "Cidade onde a pessoa mora"
+    },
+    "pais": {
+      "type": "string",
+      "description": "Pa\u00eds onde a pessoa mora"
+    },
+    "linguas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "L\u00ednguas faladas pela pessoa, incluindo Libras"
+    },
+    "acessibilidades": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Necessidades de acesso declaradas pela pessoa"
+    },
+    "interesses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Categorias culturais de interesse"
+    },
+    "regioes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Regi\u00f5es de Goi\u00e2nia que a pessoa costuma frequentar"
+    },
+    "observacoes": {
+      "type": "string",
+      "description": "Outras informa\u00e7\u00f5es que ajudam a preparar a visita"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

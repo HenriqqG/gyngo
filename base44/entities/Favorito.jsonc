@@ -1,0 +1,41 @@
+{
+  "name": "Favorito",
+  "type": "object",
+  "properties": {
+    "local_id": {
+      "type": "string"
+    },
+    "local_nome": {
+      "type": "string"
+    },
+    "local_categoria": {
+      "type": "string"
+    },
+    "local_regiao": {
+      "type": "string"
+    },
+    "local_foto": {
+      "type": "string"
+    },
+    "ordem": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "local_id"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

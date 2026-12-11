@@ -1,0 +1,68 @@
+{
+  "name": "Avaliacao",
+  "type": "object",
+  "properties": {
+    "alvo_tipo": {
+      "type": "string",
+      "enum": [
+        "guia",
+        "local",
+        "roteiro"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "green"
+      ]
+    },
+    "alvo_id": {
+      "type": "string"
+    },
+    "alvo_nome": {
+      "type": "string"
+    },
+    "autor_nome": {
+      "type": "string"
+    },
+    "nota": {
+      "type": "number"
+    },
+    "comentario": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "alvo_id",
+    "nota"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

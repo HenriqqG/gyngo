@@ -1,0 +1,55 @@
+{
+  "name": "Conversa",
+  "type": "object",
+  "properties": {
+    "participantes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs das pessoas que participam da conversa"
+    },
+    "participantes_nomes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Nomes exibidos, na mesma ordem de participantes"
+    },
+    "ultima_mensagem": {
+      "type": "string"
+    },
+    "ultimo_autor": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "participantes"
+  ],
+  "rls": {
+    "read": {
+      "data.participantes": "{{user.id}}"
+    },
+    "create": {
+      "data.participantes": {
+        "$in": [
+          "{{user.id}}"
+        ]
+      }
+    },
+    "update": {
+      "data.participantes": {
+        "$in": [
+          "{{user.id}}"
+        ]
+      }
+    },
+    "delete": {
+      "data.participantes": {
+        "$in": [
+          "{{user.id}}"
+        ]
+      }
+    }
+  }
+}

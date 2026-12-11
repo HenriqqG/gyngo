@@ -1,0 +1,55 @@
+{
+  "name": "Mensagem",
+  "type": "object",
+  "properties": {
+    "conversa_id": {
+      "type": "string"
+    },
+    "participantes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs das pessoas da conversa (usado no controle de acesso)"
+    },
+    "autor_id": {
+      "type": "string"
+    },
+    "autor_nome": {
+      "type": "string"
+    },
+    "texto": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "conversa_id",
+    "texto"
+  ],
+  "rls": {
+    "read": {
+      "data.participantes": "{{user.id}}"
+    },
+    "create": {
+      "data.participantes": {
+        "$in": [
+          "{{user.id}}"
+        ]
+      }
+    },
+    "update": {
+      "data.participantes": {
+        "$in": [
+          "{{user.id}}"
+        ]
+      }
+    },
+    "delete": {
+      "data.participantes": {
+        "$in": [
+          "{{user.id}}"
+        ]
+      }
+    }
+  }
+}

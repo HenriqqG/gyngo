@@ -1,0 +1,92 @@
+{
+  "name": "Necessidade",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "acompanhamento",
+        "libras_audiodescricao",
+        "roteiro_sob_medida",
+        "visita_grupo",
+        "companhia"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "yellow",
+        "pink"
+      ]
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "regiao": {
+      "type": "string"
+    },
+    "data_desejada": {
+      "type": "string",
+      "format": "date"
+    },
+    "pessoas": {
+      "type": "number"
+    },
+    "autor_nome": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "aberta",
+        "em_conversa",
+        "atendida"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ]
+    },
+    "respostas": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "titulo",
+    "categoria"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

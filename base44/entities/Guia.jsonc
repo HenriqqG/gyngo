@@ -1,0 +1,96 @@
+{
+  "name": "Guia",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string"
+    },
+    "foto": {
+      "type": "string"
+    },
+    "atuacao": {
+      "type": "string",
+      "description": "Fun\u00e7\u00e3o e regi\u00e3o de atua\u00e7\u00e3o"
+    },
+    "apresentacao": {
+      "type": "string"
+    },
+    "bio": {
+      "type": "string"
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "idiomas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recursos_acessibilidade": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "servicos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "condicao": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "verificado": {
+      "type": "boolean"
+    },
+    "registro_profissional": {
+      "type": "string"
+    },
+    "regiao": {
+      "type": "string"
+    },
+    "contato": {
+      "type": "string"
+    },
+    "avaliacao_media": {
+      "type": "number"
+    },
+    "total_avaliacoes": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "nome"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

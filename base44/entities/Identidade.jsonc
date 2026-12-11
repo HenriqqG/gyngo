@@ -1,0 +1,36 @@
+{
+  "name": "Identidade",
+  "type": "object",
+  "properties": {
+    "nome_marca": {
+      "type": "string",
+      "description": "Nome exibido quando n\u00e3o h\u00e1 logo enviada"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "URL da logo do projeto"
+    },
+    "logo_alt": {
+      "type": "string",
+      "description": "Texto alternativo da logo"
+    }
+  },
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "Roteiro",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string"
+    },
+    "tema": {
+      "type": "string"
+    },
+    "resumo": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "guia_nome": {
+      "type": "string"
+    },
+    "duracao": {
+      "type": "string"
+    },
+    "custo": {
+      "type": "string"
+    },
+    "acessibilidade_resumo": {
+      "type": "string"
+    },
+    "capa": {
+      "type": "string"
+    },
+    "gratuito": {
+      "type": "boolean"
+    },
+    "acessivel": {
+      "type": "boolean"
+    },
+    "paradas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ordem": {
+            "type": "number"
+          },
+          "local_nome": {
+            "type": "string"
+          },
+          "nota": {
+            "type": "string"
+          },
+          "tempo": {
+            "type": "string"
+          },
+          "acessibilidade": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "titulo"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
