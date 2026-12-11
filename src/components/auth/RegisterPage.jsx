@@ -24,7 +24,19 @@ export function RegisterPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const irParaPersonalizacao = () => navigate({ to: "/perfil" });
+  // Demonstração: entra com a conta de visitante deste navegador e segue para a personalização.
+  async function irParaPersonalizacao() {
+    setError("");
+    setBusy(true);
+    try {
+      await api.auth.entrarComoVisitante();
+      await refresh();
+      navigate({ to: "/perfil" });
+    } catch (err) {
+      setError(err.message || "Não foi possível entrar agora.");
+      setBusy(false);
+    }
+  }
 
   async function register(e) {
     e.preventDefault();
@@ -83,6 +95,7 @@ export function RegisterPage() {
       <button
         type="button"
         onClick={irParaPersonalizacao}
+        disabled={busy}
         className="mt-3 w-full rounded-full border border-primary/25 px-4 py-3 text-sm font-medium transition hover:bg-secondary"
       >
         Continuar para personalização (demonstração)

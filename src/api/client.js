@@ -223,8 +223,31 @@ const auth = {
   async login(email, password) {
     const endereco = normalizar(email);
     const usuario = usuarios().find((u) => u.email === endereco);
-    if (!usuario || usuario.senha !== (await resumoDaSenha(endereco, password))) {
+    if (!usuario || !usuario.senha || usuario.senha !== (await resumoDaSenha(endereco, password))) {
       throw erro("E-mail ou senha inválidos.", 401);
+    }
+    gravar(CHAVE_SESSAO, { userId: usuario.id });
+    return publico(usuario);
+  },
+
+  /**
+   * Entra sem e-mail nem senha, com a conta de demonstração deste navegador
+   * (criada na primeira vez e reaproveitada depois, para os dados não se perderem).
+   */
+  async entrarComoVisitante() {
+    const lista = usuarios();
+    let usuario = lista.find((u) => u.demonstracao);
+    if (!usuario) {
+      usuario = {
+        id: novoId(),
+        email: "",
+        full_name: "Visitante",
+        role: "user",
+        demonstracao: true,
+        created_date: new Date().toISOString(),
+        senha: "",
+      };
+      gravar(CHAVE_USUARIOS, [...lista, usuario]);
     }
     gravar(CHAVE_SESSAO, { userId: usuario.id });
     return publico(usuario);
@@ -234,14 +257,12 @@ const auth = {
     if (noNavegador) window.localStorage.removeItem(CHAVE_SESSAO);
   },
 
-  contaExiste: (email) => usuarios().some((u) => u.email === normalizar(email)),
-
   /** Sem servidor de e-mail, a senha é trocada na hora, neste navegador. */
   async resetPassword({ email, newPassword }) {
     const endereco = normalizar(email);
     if (!newPassword || newPassword.length < 6) throw erro("A senha precisa ter ao menos 6 caracteres.", 400);
     const lista = usuarios();
-    const indice = lista.findIndex((u) => u.email === endereco);
+    const indice = lista.findIndex((u) => u.email && u.email === endereco);
     if (indice < 0) throw erro("Não há conta com este e-mail neste navegador.", 404);
     lista[indice] = { ...lista[indice], senha: await resumoDaSenha(endereco, newPassword) };
     gravar(CHAVE_USUARIOS, lista);

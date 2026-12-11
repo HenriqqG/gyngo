@@ -34,6 +34,20 @@ export function LoginPage() {
     }
   }
 
+  // Demonstração: entra com a conta de visitante deste navegador, sem e-mail nem senha.
+  async function entrarSemPreencher() {
+    setError("");
+    setBusy(true);
+    try {
+      await api.auth.entrarComoVisitante();
+      await refresh();
+      navigate({ to: returnTo === "/" ? "/perfil" : returnTo });
+    } catch (err) {
+      setError(err.message || "Não foi possível entrar agora.");
+      setBusy(false);
+    }
+  }
+
   return (
     <AuthLayout
       icon={LogIn}
@@ -67,7 +81,8 @@ export function LoginPage() {
       </form>
       <button
         type="button"
-        onClick={() => navigate({ to: returnTo })}
+        onClick={entrarSemPreencher}
+        disabled={busy}
         className="mt-3 w-full rounded-full border border-primary/25 px-4 py-3 text-sm font-medium transition hover:bg-secondary"
       >
         Continuar sem preencher (demonstração)
